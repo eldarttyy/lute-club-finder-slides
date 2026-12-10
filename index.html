@@ -11,7 +11,7 @@
    LAYOUT model fills the screen, few words in its quiet corner */
 :root{color-scheme:light;--gold:#ffcc33;--ink:#231f20;--green:#2d6a4f;--red:#d7332a;--fg:var(--ink);--s:1}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--gold);font-family:Figtree,system-ui,sans-serif;color:var(--fg)}
+html,body{height:100%;margin:0;overflow:hidden;font-family:Figtree,system-ui,sans-serif;color:var(--fg)}
 body.night,body.lawn{--fg:#fff8e4}
 #gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #gl.hot{cursor:pointer}
@@ -28,7 +28,7 @@ button.who{pointer-events:auto;cursor:pointer;font:inherit;font-weight:800}
 .sl button,.sl .grab{pointer-events:auto}
 h1,h2,p{margin:0}
 h1,h2,.big{font-family:Rokkitt,Rockwell,Georgia,serif;font-weight:900;line-height:.88;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:104px;position:absolute;left:70px;top:64px;max-width:760px}
+h2{font-size:88px;position:absolute;left:70px;top:60px;max-width:none}
 p,.t{font-size:32px;line-height:1.25;font-weight:600}
 button{font:800 30px Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;border:4px solid var(--ink);border-radius:12px;padding:12px 26px;cursor:pointer}
 button:hover{background:var(--gold)}button.on{background:var(--ink);color:var(--gold)}
@@ -39,13 +39,27 @@ button:focus-visible{outline:5px solid #1769ff;outline-offset:3px}
 #nav button:hover{background:#3a3435}#nav span{font-weight:800;font-size:16px;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
 #notes{position:fixed;left:0;right:0;bottom:0;background:#fff;color:var(--ink);padding:20px 24px 80px;font-size:18px;line-height:1.5;max-height:45%;overflow:auto;border-top:4px solid var(--ink)}
 #notes[hidden]{display:none}
-/* sticker edge in the ground colour keeps words clear of the model */
-body{--bg:#ffcc33}body.night{--bg:#1c1819}body.lawn{--bg:#2d6a4f}body.paper{--bg:#fff}
-h1,h2,.sl>.by,.now .big,.out .big,.out p,.bub .big,.bub p,.chk,.rail b,.cap,.stats .big,.stats p,#full,#say{-webkit-text-stroke:16px var(--bg);paint-order:stroke fill;stroke-linejoin:round}
-.sl>.by,.out p,.bub p,.rail b,.stats p,#full{-webkit-text-stroke-width:10px}
-#arch{background:rgba(28,24,25,.82)}#stories,#sketch{background:rgba(255,255,255,.78)}
+/* sky behind the model; signs and cards carry the words */
+body{background:linear-gradient(#93b4cd,#c9d6dc 48%)}body.night{background:#10151f}
+body.lawn{--fg:var(--ink)}
+.pl{background:var(--gold);color:var(--ink);padding:.02em .22em .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.16}
+#cover{--p:500px}#cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:min(760px,58%);background:var(--gold)}
+.out,.bub,.chk,.stats{background:rgba(27,23,24,.92);color:#fff;border-radius:22px;padding:30px 38px}.out .big,.stats .big,.bub .big{color:var(--gold)}
+.bub #pn{color:#fff}.rail{background:rgba(255,255,255,.94);border-radius:22px;padding:18px 26px}.rail em{background:#fff!important}
+#road .now{top:auto;bottom:274px;max-width:none}#sp{white-space:nowrap;background:rgba(27,23,24,.92);color:#fff;padding:14px 24px;border-radius:14px;font-size:48px!important;line-height:1!important}
+.own{border-radius:14px;padding:14px 22px 8px!important}
+#arch{background:rgba(15,18,28,.86)}#stories,#sketch{background:rgba(255,255,255,.9)}
+#labels .mk{width:.85em;height:.85em;border-radius:50%;border:.15em solid #fff;box-shadow:0 0 0 .07em #231f20;margin-top:.45em}
+#labels .me{width:1.15em;height:1.15em;border-radius:50%;background:#1769ff;border:.18em solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6);margin-top:.6em}
+#labels .up{margin-top:-.75em}
+#pc{display:none;position:absolute;right:70px;top:70px;width:430px;background:#fff;color:var(--ink);border-radius:22px;padding:28px 30px;pointer-events:auto}.met #pc{display:block}
+#pc h3{margin:0 0 10px;font:900 42px/1 Rokkitt,serif}.li{display:flex;gap:18px;align-items:center;justify-content:space-between;border-top:2px solid #e6e3dc;padding:14px 0;font-size:26px;font-weight:800;line-height:1.15}.li span{flex:1}.li>b{color:#8a6a00;font-size:30px}.li small{display:block;font-weight:600;font-size:22px;color:#615b5c}
+#pc button{font-size:22px;padding:8px 14px;border-width:3px;background:var(--gold)}#pc button.on{background:var(--green);color:#fff;border-color:var(--green)}.smp{font-size:20px;color:#615b5c}
+.bars{display:flex;gap:18px;align-items:flex-end;height:270px;margin-bottom:16px;font-size:24px;font-weight:600;text-align:center}.bars div{flex:1}.bars i{display:block;background:#d9d4c8}.bars div:last-child i{background:var(--gold)}.bars b{font-size:28px}
+x-c{width:26px;height:26px;border-radius:50%;background:var(--green);flex:none}
+.tall #pc{top:230px;right:50px;left:50px;width:auto}.tall .bub{bottom:110px!important;max-width:560px;padding:18px 30px}.tall .bub #pq{display:none}
 /* cover */
-#cover h1{font-size:236px;position:absolute;left:64px;top:60px}
+#cover h1{font-size:220px;position:absolute;left:64px;top:60px}
 #cover .by{position:absolute;left:70px;bottom:66px}
 #cover .by b{font-weight:800;display:block}
 /* problem */
@@ -62,15 +76,15 @@ h1,h2,.sl>.by,.now .big,.out .big,.out p,.bub .big,.bub p,.chk,.rail b,.cap,.sta
 .ph{position:absolute;left:795px;bottom:60px;height:490px;aspect-ratio:390/844;background:var(--ink);padding:9px;border-radius:34px}
 .ph img{width:100%;height:100%;border-radius:26px;display:block}
 .stats{position:absolute;right:70px;top:70px;text-align:right}
-.stats .big{font-size:170px}.stats p{margin-bottom:34px}
+.stats .big{font-size:130px}.stats p{margin-bottom:34px}
 /* panels */
 .out{position:absolute;left:70px;bottom:70px}
 .out .big{font-size:150px}
 .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 #hub .row,#arch .row{position:absolute;left:70px;bottom:70px}
 .bub{position:absolute;left:70px;bottom:80px;max-width:640px}
-.bub{display:none;max-width:560px}.met .bub{display:block}#whos{position:absolute;left:70px;top:180px;gap:10px}#whos button{font-size:26px;padding:8px 18px}.tall #whos{left:50px}
-.bub .big{font-size:150px}.bub #pn{font-size:36px;color:var(--gold);font-weight:800;margin:10px 0 16px}.bub #pq{font:800 54px/1 Rokkitt,serif}
+.bub{display:none;max-width:560px}.met .bub{display:block}#whos{position:absolute;left:70px;top:176px;gap:10px}#whos button{font-size:26px;padding:8px 18px}.tall #whos{left:50px}
+.bub .big{font-size:110px}.bub #pn{font-size:36px;color:var(--gold);font-weight:800;margin:10px 0 16px}.bub #pq{font:800 54px/1 Rokkitt,serif}
 /* stories */
 #stories .grid{position:absolute;left:70px;right:70px;top:250px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .tk{height:185px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;border-radius:0;font:900 46px/.92 Rokkitt,serif;padding:18px 22px;border-left:16px dotted var(--ink)}
@@ -82,8 +96,8 @@ h1,h2,.sl>.by,.now .big,.out .big,.out p,.bub .big,.bub p,.chk,.rail b,.cap,.sta
 .spots{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:28px 0}
 .spots i{aspect-ratio:1;border-radius:50%;border:4px solid #6a6263}.spots i.f{background:#fff;border-color:#fff}.spots i.me{background:var(--gold);border-color:var(--gold);transform:scale(1.1)}
 .card button{width:100%;font-size:38px;padding:18px;background:var(--gold);border:0}.card button.on{background:var(--green);color:#fff}
-.chk{position:absolute;left:70px;bottom:80px;list-style:none;margin:0;padding:0;font:900 54px/1.25 Rokkitt,serif}
-.chk li{opacity:.6;display:flex;gap:18px;align-items:center}.chk li::before{content:"";width:40px;height:40px;border:5px solid;border-radius:50%;flex:none}
+.chk.chk{padding:26px 34px}.chk{position:absolute;left:70px;bottom:80px;list-style:none;margin:0;padding:0;font:900 54px/1.25 Rokkitt,serif}
+.chk li{opacity:.55;display:flex;gap:18px;align-items:center}.chk li::before{content:"";width:40px;height:40px;border:5px solid;border-radius:50%;flex:none}
 .chk li.ok{opacity:1}.chk li.ok::before{background:var(--green);border-color:var(--green)}
 .card button.sub{background:none;color:#fff;border:4px solid #6a6263;margin-top:16px;font-size:30px}
 /* sketches */
@@ -124,7 +138,7 @@ h1,h2,.sl>.by,.now .big,.out .big,.out p,.bub .big,.bub p,.chk,.rail b,.cap,.sta
 .tall .pap{scale:.72}.tall .cap{font-size:38px;bottom:210px}.tall #problem h2{font-size:100px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<canvas id="gl" aria-label="3D model of the PLU campus"></canvas><div id="labels"></div>
+<canvas id="gl" aria-label="Aerial map of the PLU campus"></canvas><div id="labels"></div>
 <main id="stage">
 <section class="sl" id="cover"><h1>Lute<br>Club<br>Finder</h1><p class="by"><b>Job Menjigso &amp; Eldar Uulu Erik</b>CSCI 499 with Prof. Murphy<br>Requirements and initial design</p></section>
 <section class="sl" id="problem"><div id="paps"></div><h2>Where do I even look?</h2><p class="cap" style="left:0">Info is scattered</p><p class="cap" style="left:33.3%">No real map</p><p class="cap" style="left:66.6%">Who do I ask?</p></section>
@@ -132,16 +146,16 @@ h1,h2,.sl>.by,.now .big,.out .big,.out p,.bub .big,.bub p,.chk,.rail b,.cap,.sta
 <div class="stats"><div><div class="big">55+</div><p>clubs</p></div><div><div class="big">5</div><p>question quiz</p></div><div><div class="big">3D</div><p>campus map</p></div></div></section>
 <section class="sl" id="walk"><h2>Click a building. We’ll walk there.</h2><div class="out"><div class="big" id="eta">0 min</div><p id="eto"></p><br><button id="stairs" aria-pressed="false">Avoid stairs</button></div></section>
 <section class="sl" id="hub"><h2>From club finder to campus hub</h2><div class="row" id="hubb"></div></section>
-<section class="sl" id="people"><h2>Who it’s for</h2><div class="row" id="whos"></div><div class="bub"><div class="big" id="pw"></div><p id="pn"></p><p id="pq"></p></div></section>
+<section class="sl" id="people"><h2>Who it’s for</h2><div class="row" id="whos"></div><div class="bub"><div class="big" id="pw"></div><p id="pn"></p><p id="pq"></p></div><div id="pc"></div></section>
 <section class="sl" id="stories"><h2 style="max-width:none">70+ user stories. Here are eight.</h2><div class="grid" id="tks"></div><p class="full" id="full">Green is built. Gold is new.</p></section>
 <section class="sl" id="game"><h2>One story, live</h2><ul class="chk"><li id="c0">One RSVP each</li><li id="c1">Count updates live</li><li id="c2">Expires by itself</li></ul><div class="card"><div class="big" id="gt">Pickup basketball</div><p>Olson, today at 6:00</p><div class="spots" id="spots"></div><button id="rsvp">I’m in</button><button class="sub" id="expire">Skip to 8:00</button></div></section>
 <section class="sl" id="sketch"><h2 style="max-width:none">What we’re adding</h2><div class="sk"><button data-z="study.jpg"><img src="study.jpg" alt="Wireframe of the study partners page"><span>Study partners</span></button><button data-z="games.jpg"><img src="games.jpg" alt="Wireframe of the pickup games screens"><span>Pickup games</span></button><button data-z="hub.jpg"><img src="hub.jpg" alt="Wireframe of the resource hub"><span>Resource hub</span></button></div></section>
 <section class="sl" id="arch"><h2 style="max-width:none;color:var(--gold)">How it’s connected</h2><svg id="wire"></svg><div class="cols" id="cols"></div><div id="say"></div><div class="row"><button id="fg">Post a game</button><button id="fa">Ask a question</button></div></section>
 <section class="sl" id="road"><h2 style="max-width:none">Nine sprints</h2><div class="now"><div class="big" id="sp"></div></div><div class="own"><p><b>Job</b> map, roles, push</p><p><b>Eldar</b> study, games, resource hub</p><p><b>Together</b> AI, GIS, testing</p></div><div class="rail" id="rail"></div></section>
-<section class="sl" id="ask"><h2>Questions?</h2><p class="by">Job Menjigso &amp; Eldar Uulu Erik<br><small style="font-size:24px;font-weight:400">Map data © OpenStreetMap contributors</small></p></section>
+<section class="sl" id="ask"><h2>Questions?</h2><p class="by">Job Menjigso &amp; Eldar Uulu Erik<br><small style="font-size:24px;font-weight:400">Map data © OpenStreetMap contributors. Aerial photo: USGS</small></p></section>
 </main>
 <button id="zoom" hidden aria-label="Close sketch"><img alt=""></button>
 <div id="notes" hidden></div>
 <nav id="nav"><button id="bn" title="Speaker notes (N)">Notes</button><button id="bp" aria-label="Back">&#8592;</button><span id="ct"></span><button id="bx" aria-label="Next">&#8594;</button><button id="bf" title="Full screen (F)">Full screen</button></nav>
-<script src="campus.js"></script><script src="three.min.js"></script><script src="deck.js"></script>
+<script src="aerial.js"></script><script src="campus.js"></script><script src="three.min.js"></script><script src="deck.js"></script>
 </body></html>
