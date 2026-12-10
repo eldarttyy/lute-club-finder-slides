@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lute Club Finder</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;800;900&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;800;900&family=Figtree:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%23ffcc33'/%3E%3C/svg%3E">
 <style>
 /* VOICE a student pitch, playful and sure of itself
    IDEA the tabletop model of campus in the admissions lobby: every slide is a place on it
@@ -58,6 +59,7 @@ body.lawn{--fg:var(--ink)}
 .bars{display:flex;gap:18px;align-items:flex-end;height:270px;margin-bottom:16px;font-size:24px;font-weight:600;text-align:center}.bars div{flex:1}.bars i{display:block;background:#d9d4c8}.bars div:last-child i{background:var(--gold)}.bars b{font-size:28px}
 x-c{width:26px;height:26px;border-radius:50%;background:var(--green);flex:none}
 .tall #pc{top:230px;right:50px;left:50px;width:auto}.tall .bub{bottom:110px!important;max-width:560px;padding:18px 30px}.tall .bub #pq{display:none}
+body.nogl #gl,body.nogl #labels{display:none}body.nogl{background:#4d5b48 url(aerial.jpg) center/cover!important}body.nogl.night{background-color:#3a4354!important;background-blend-mode:multiply!important}
 /* cover */
 #cover h1{font-size:220px;position:absolute;left:64px;top:60px}
 #cover .by{position:absolute;left:70px;bottom:66px}
@@ -157,5 +159,5 @@ x-c{width:26px;height:26px;border-radius:50%;background:var(--green);flex:none}
 <button id="zoom" hidden aria-label="Close sketch"><img alt=""></button>
 <div id="notes" hidden></div>
 <nav id="nav"><button id="bn" title="Speaker notes (N)">Notes</button><button id="bp" aria-label="Back">&#8592;</button><span id="ct"></span><button id="bx" aria-label="Next">&#8594;</button><button id="bf" title="Full screen (F)">Full screen</button></nav>
-<script src="aerial.js"></script><script src="campus.js"></script><script src="three.min.js"></script><script src="parking.js"></script><script src="deck.js"></script>
+<script>if(location.protocol==="file:")document.write('<script src="aerial.js"><\/script>')</script><script src="campus.js"></script><script src="three.min.js"></script><script src="parking.js"></script><script src="deck.js"></script>
 </body></html>
