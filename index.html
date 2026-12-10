@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lute Club Finder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;800;900&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* VOICE a student pitch, playful and sure of itself
+   IDEA the tabletop model of campus in the admissions lobby: every slide is a place on it
+   PICTURE a 3D model of PLU built from real footprints and the app's own path network
+   COLOUR Lute gold and black fields, lawn green, white
+   TYPE Rokkitt (the slab on the LUTES crest) + Figtree
+   LAYOUT model fills the screen, few words in its quiet corner */
+:root{color-scheme:light;--gold:#ffcc33;--ink:#231f20;--green:#2d6a4f;--red:#d7332a;--fg:var(--ink);--s:1}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--gold);font-family:Figtree,system-ui,sans-serif;color:var(--fg)}
+body.night,body.lawn{--fg:#fff8e4}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#gl.hot{cursor:pointer}
+#labels{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#labels>*{position:absolute;left:0;top:0;font-size:calc(25px*var(--s));font-weight:800;white-space:nowrap;line-height:1.1}
+.tag{background:#fff;color:var(--ink);padding:.3em .6em;border:.1em solid var(--ink);border-radius:.3em}
+.tag.y{background:var(--gold)}.tag.k{background:var(--ink);color:var(--gold)}.tag.g{background:var(--green);color:#fff;border-color:var(--green)}.tag.s{border-style:dashed}
+.num{width:1.7em;height:1.7em;display:grid;place-items:center;border-radius:50%;background:#fff;border:.1em solid var(--ink);color:var(--ink)}
+.num{min-width:1.7em;width:auto;padding:0 .35em;border-radius:1em}.num.done{background:var(--ink);color:var(--gold)}
+button.who{pointer-events:auto;cursor:pointer;font:inherit;font-weight:800}
+#stage{position:fixed;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.sl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sl.on{opacity:1;visibility:visible;transition-delay:.35s}
+.sl button,.sl .grab{pointer-events:auto}
+h1,h2,p{margin:0}
+h1,h2,.big{font-family:Rokkitt,Rockwell,Georgia,serif;font-weight:900;line-height:.88;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:104px;position:absolute;left:70px;top:64px;max-width:760px}
+p,.t{font-size:32px;line-height:1.25;font-weight:600}
+button{font:800 30px Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;border:4px solid var(--ink);border-radius:12px;padding:12px 26px;cursor:pointer}
+button:hover{background:var(--gold)}button.on{background:var(--ink);color:var(--gold)}
+button:focus-visible{outline:5px solid #1769ff;outline-offset:3px}
+.night button.on{background:var(--gold);color:var(--ink)}.night .sl button{border-color:var(--gold)}
+#nav{position:fixed;right:calc(24px*var(--s) + 8px);bottom:calc(20px*var(--s) + 8px);display:flex;gap:2px;align-items:center;background:#0b0a0a;color:#fff;border-radius:12px;padding:2px 4px}
+#nav button{font-size:16px;min-width:44px;height:44px;padding:0 10px;border:0;background:none;color:#fff;border-radius:8px}
+#nav button:hover{background:#3a3435}#nav span{font-weight:800;font-size:16px;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+#notes{position:fixed;left:0;right:0;bottom:0;background:#fff;color:var(--ink);padding:20px 24px 80px;font-size:18px;line-height:1.5;max-height:45%;overflow:auto;border-top:4px solid var(--ink)}
+#notes[hidden]{display:none}
+/* sticker edge in the ground colour keeps words clear of the model */
+body{--bg:#ffcc33}body.night{--bg:#1c1819}body.lawn{--bg:#2d6a4f}body.paper{--bg:#fff}
+h1,h2,.sl>.by,.now .big,.out .big,.out p,.bub .big,.bub p,.chk,.rail b,.cap,.stats .big,.stats p,#full,#say{-webkit-text-stroke:16px var(--bg);paint-order:stroke fill;stroke-linejoin:round}
+.sl>.by,.out p,.bub p,.rail b,.stats p,#full{-webkit-text-stroke-width:10px}
+#arch{background:rgba(28,24,25,.82)}#stories,#sketch{background:rgba(255,255,255,.78)}
+/* cover */
+#cover h1{font-size:236px;position:absolute;left:64px;top:60px}
+#cover .by{position:absolute;left:70px;bottom:66px}
+#cover .by b{font-weight:800;display:block}
+/* problem */
+.pap{position:absolute;width:350px;min-height:220px;padding:24px;background:#fff;color:var(--ink);left:50%;top:50%;cursor:grab;pointer-events:auto;touch-action:none;transition:transform .8s cubic-bezier(.2,.9,.2,1);box-shadow:0 10px 0 rgba(0,0,0,.35);font-size:24px;line-height:1.25;user-select:none}
+.pap.drag{transition:none;cursor:grabbing}.pap .big{font-size:56px}
+.pap hr{border:0;border-top:3px solid #ddd;margin:10px 0}
+.cap{position:absolute;bottom:70px;width:33.3%;text-align:center;font:900 58px/1 Rokkitt,serif;color:var(--gold);opacity:0;transition:opacity .5s .5s}
+#problem.sorted .cap{opacity:1}
+#problem h2{transition:opacity .3s;color:var(--gold);font-size:150px;max-width:none;width:calc(100% - 140px);z-index:9}
+#problem.sorted h2{font-size:80px}
+/* v1 */
+.lap{position:absolute;left:70px;bottom:90px;height:540px;aspect-ratio:1.5;background:var(--ink);padding:16px;border-radius:20px}
+.lap img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:8px;display:block}
+.ph{position:absolute;left:795px;bottom:60px;height:490px;aspect-ratio:390/844;background:var(--ink);padding:9px;border-radius:34px}
+.ph img{width:100%;height:100%;border-radius:26px;display:block}
+.stats{position:absolute;right:70px;top:70px;text-align:right}
+.stats .big{font-size:170px}.stats p{margin-bottom:34px}
+/* panels */
+.out{position:absolute;left:70px;bottom:70px}
+.out .big{font-size:150px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+#hub .row,#arch .row{position:absolute;left:70px;bottom:70px}
+.bub{position:absolute;left:70px;bottom:80px;max-width:640px}
+.bub{display:none;max-width:560px}.met .bub{display:block}#whos{position:absolute;left:70px;top:180px;gap:10px}#whos button{font-size:26px;padding:8px 18px}.tall #whos{left:50px}
+.bub .big{font-size:150px}.bub #pn{font-size:36px;color:var(--gold);font-weight:800;margin:10px 0 16px}.bub #pq{font:800 54px/1 Rokkitt,serif}
+/* stories */
+#stories .grid{position:absolute;left:70px;right:70px;top:250px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.tk{height:185px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;border-radius:0;font:900 46px/.92 Rokkitt,serif;padding:18px 22px;border-left:16px dotted var(--ink)}
+.tk i{font:800 24px Figtree,sans-serif}.tk.o{background:var(--green);color:#fff}.tk.o:hover{background:#235640}.tk.n{background:var(--gold)}.tk.on{background:var(--ink);color:var(--gold)}
+#stories .full{position:absolute;left:70px;right:360px;top:690px;font-size:42px;min-height:110px}
+/* game */
+.card{position:absolute;right:70px;top:70px;width:500px;background:var(--ink);color:#fff;border-radius:24px;padding:36px}
+.card .big{font-size:78px;color:var(--gold)}
+.spots{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:28px 0}
+.spots i{aspect-ratio:1;border-radius:50%;border:4px solid #6a6263}.spots i.f{background:#fff;border-color:#fff}.spots i.me{background:var(--gold);border-color:var(--gold);transform:scale(1.1)}
+.card button{width:100%;font-size:38px;padding:18px;background:var(--gold);border:0}.card button.on{background:var(--green);color:#fff}
+.chk{position:absolute;left:70px;bottom:80px;list-style:none;margin:0;padding:0;font:900 54px/1.25 Rokkitt,serif}
+.chk li{opacity:.6;display:flex;gap:18px;align-items:center}.chk li::before{content:"";width:40px;height:40px;border:5px solid;border-radius:50%;flex:none}
+.chk li.ok{opacity:1}.chk li.ok::before{background:var(--green);border-color:var(--green)}
+.card button.sub{background:none;color:#fff;border:4px solid #6a6263;margin-top:16px;font-size:30px}
+/* sketches */
+.sk{position:absolute;inset:230px 70px 110px;display:flex;gap:34px;justify-content:center;align-items:center}
+.sk button{flex:1 1 0;min-width:0;padding:16px;border-radius:0;display:block}
+.sk button:nth-child(1){transform:rotate(-2.5deg)}.sk button:nth-child(2){transform:rotate(1.2deg)}.sk button:nth-child(3){transform:rotate(-1deg)}
+.sk img{width:100%;height:330px;object-fit:contain;display:block;background:#fff}
+.sk span{font:900 50px/1.2 Rokkitt,serif}
+#zoom{position:fixed;inset:0;background:rgba(35,31,32,.94);display:grid;place-items:center;cursor:zoom-out;border:0;border-radius:0;padding:4vmin;width:100%}
+#zoom[hidden]{display:none}#zoom img{max-width:100%;max-height:92vh;width:1500px;object-fit:contain;background:#fff}
+/* architecture */
+.cols{position:absolute;left:70px;right:70px;top:210px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:130px}
+.cols h3{margin:0 0 14px;font:900 52px/1 Rokkitt,serif;color:var(--gold)}
+.nd{border:4px solid #6b6061;background:#2c2627;color:#fff8e4;border-radius:12px;padding:15px 22px;font-size:30px;font-weight:800;margin-bottom:14px;transition:background .25s,color .25s,border-color .25s}
+.nd.x{border-style:dashed}.nd.hit{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#say{position:absolute;left:70px;right:70px;top:640px;font:900 76px/1 Rokkitt,serif;min-height:80px;color:#fff}
+/* roadmap */
+.rail{position:absolute;left:70px;right:70px;bottom:112px;display:grid;grid-template-columns:repeat(3,1fr) .7fr repeat(6,1fr);align-items:end}
+.rail div{font-size:26px;font-weight:800}.rail button{padding:0;width:64px;height:64px;border-radius:50%}
+.rail .ln{grid-column:1/-1;grid-row:2;height:6px;background:var(--ink);align-self:center;margin-right:8%}
+.rail button,.rail em{grid-row:2;position:relative}.rail em{font:800 24px Figtree;background:var(--gold);justify-self:start;padding:0 10px}
+.rail b{grid-row:1;font-size:28px;padding-bottom:10px}
+.own{position:absolute;right:70px;top:70px;text-align:right;background:var(--gold);padding:8px 0 8px 16px}.own p{font-size:28px;margin-bottom:8px}
+#road .now{position:absolute;left:70px;top:176px;max-width:560px}#road .now .big{font-size:84px}
+#ask h2{font-size:260px;max-width:none;color:var(--gold)}
+#ask .by{position:absolute;left:70px;bottom:70px}
+/* narrow panes */
+.tall h2{font-size:92px;max-width:none;right:50px;left:50px}
+.tall #cover h1{font-size:200px;left:46px}.tall .lap{left:50px;bottom:480px;height:460px}.tall .ph{left:560px;bottom:420px;height:430px}
+.tall .stats{display:flex;gap:30px;top:270px;left:50px;right:50px;text-align:left}.tall .stats .big{font-size:90px}.tall .stats p{font-size:26px}
+.tall #stories .grid{grid-template-columns:repeat(2,minmax(0,1fr));left:50px;right:50px}.tall .tk{height:150px;font-size:40px}.tall #stories .full{top:960px;left:50px;right:50px}
+.tall .card{right:50px;left:50px;width:auto;top:230px}.tall .spots{grid-template-columns:repeat(10,1fr)}.tall .chk{left:50px;bottom:190px}
+.tall .sk{flex-direction:column;inset:170px 120px 160px}.tall .sk button{width:100%;flex:0 1 auto}.tall .sk img{height:250px}
+.tall .cols{gap:24px;left:40px;right:40px;top:290px}.tall .nd{font-size:22px;padding:12px}.tall .cols h3{font-size:36px}.tall #say{top:740px;font-size:60px}
+.tall #ask h2{font-size:170px}.tall .own{top:330px;left:50px;right:50px;text-align:left}.tall #road .now{top:170px;left:50px}.tall .rail{left:40px;right:40px;bottom:190px}.tall .rail button{width:52px;height:52px;font-size:22px}.tall .rail em{font-size:16px;padding:0}
+.tall .out,.tall .bub,.tall #hub .row,.tall #arch .row,.tall #ask .by,.tall #cover .by{bottom:190px;left:50px;right:50px}
+.tall .pap{scale:.72}.tall .cap{font-size:38px;bottom:210px}.tall #problem h2{font-size:100px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="gl" aria-label="3D model of the PLU campus"></canvas><div id="labels"></div>
+<main id="stage">
+<section class="sl" id="cover"><h1>Lute<br>Club<br>Finder</h1><p class="by"><b>Job Menjigso &amp; Eldar Uulu Erik</b>CSCI 499 with Prof. Murphy<br>Requirements and initial design</p></section>
+<section class="sl" id="problem"><div id="paps"></div><h2>Where do I even look?</h2><p class="cap" style="left:0">Info is scattered</p><p class="cap" style="left:33.3%">No real map</p><p class="cap" style="left:66.6%">Who do I ask?</p></section>
+<section class="sl" id="built"><h2 style="max-width:none">v1 is already built</h2><div class="lap"><img id="lapi" src="map-desktop.jpg" alt="Lute Club Finder events map on a laptop"></div><div class="ph"><img src="phone.jpg" alt="The campus map on a phone"></div>
+<div class="stats"><div><div class="big">55+</div><p>clubs</p></div><div><div class="big">5</div><p>question quiz</p></div><div><div class="big">3D</div><p>campus map</p></div></div></section>
+<section class="sl" id="walk"><h2>Click a building. We’ll walk there.</h2><div class="out"><div class="big" id="eta">0 min</div><p id="eto"></p><br><button id="stairs" aria-pressed="false">Avoid stairs</button></div></section>
+<section class="sl" id="hub"><h2>From club finder to campus hub</h2><div class="row" id="hubb"></div></section>
+<section class="sl" id="people"><h2>Who it’s for</h2><div class="row" id="whos"></div><div class="bub"><div class="big" id="pw"></div><p id="pn"></p><p id="pq"></p></div></section>
+<section class="sl" id="stories"><h2 style="max-width:none">70+ user stories. Here are eight.</h2><div class="grid" id="tks"></div><p class="full" id="full">Green is built. Gold is new.</p></section>
+<section class="sl" id="game"><h2>One story, live</h2><ul class="chk"><li id="c0">One RSVP each</li><li id="c1">Count updates live</li><li id="c2">Expires by itself</li></ul><div class="card"><div class="big" id="gt">Pickup basketball</div><p>Olson, today at 6:00</p><div class="spots" id="spots"></div><button id="rsvp">I’m in</button><button class="sub" id="expire">Skip to 8:00</button></div></section>
+<section class="sl" id="sketch"><h2 style="max-width:none">What we’re adding</h2><div class="sk"><button data-z="study.jpg"><img src="study.jpg" alt="Wireframe of the study partners page"><span>Study partners</span></button><button data-z="games.jpg"><img src="games.jpg" alt="Wireframe of the pickup games screens"><span>Pickup games</span></button><button data-z="hub.jpg"><img src="hub.jpg" alt="Wireframe of the resource hub"><span>Resource hub</span></button></div></section>
+<section class="sl" id="arch"><h2 style="max-width:none;color:var(--gold)">How it’s connected</h2><svg id="wire"></svg><div class="cols" id="cols"></div><div id="say"></div><div class="row"><button id="fg">Post a game</button><button id="fa">Ask a question</button></div></section>
+<section class="sl" id="road"><h2 style="max-width:none">Nine sprints</h2><div class="now"><div class="big" id="sp"></div></div><div class="own"><p><b>Job</b> map, roles, push</p><p><b>Eldar</b> study, games, resource hub</p><p><b>Together</b> AI, GIS, testing</p></div><div class="rail" id="rail"></div></section>
+<section class="sl" id="ask"><h2>Questions?</h2><p class="by">Job Menjigso &amp; Eldar Uulu Erik<br><small style="font-size:24px;font-weight:400">Map data © OpenStreetMap contributors</small></p></section>
+</main>
+<button id="zoom" hidden aria-label="Close sketch"><img alt=""></button>
+<div id="notes" hidden></div>
+<nav id="nav"><button id="bn" title="Speaker notes (N)">Notes</button><button id="bp" aria-label="Back">&#8592;</button><span id="ct"></span><button id="bx" aria-label="Next">&#8594;</button><button id="bf" title="Full screen (F)">Full screen</button></nav>
+<script src="campus.js"></script><script src="three.min.js"></script><script src="deck.js"></script>
+</body></html>
