@@ -47,7 +47,7 @@ body.lawn{--fg:var(--ink)}
 #cover{--p:500px}#cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:min(760px,58%);background:var(--gold)}
 .out,.bub,.chk,.stats{background:rgba(27,23,24,.92);color:#fff;border-radius:22px;padding:30px 38px}.out .big,.stats .big,.bub .big{color:var(--gold)}
 .bub #pn{color:#fff}
-#arch,#rules{background:rgba(15,18,28,.9)}#stories,#sketch{background:rgba(255,255,255,.9)}
+#arch{background:rgba(15,18,28,.9)}#stories,#sketch,#system{background:rgba(255,255,255,.9)}
 #labels .mk{width:.85em;height:.85em;border-radius:50%;border:.15em solid #fff;box-shadow:0 0 0 .07em #231f20;margin-top:.45em}
 #labels .me{width:1.15em;height:1.15em;border-radius:50%;background:#1769ff;border:.18em solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6);margin-top:.6em}
 #labels .up{margin-top:-.75em}
@@ -91,11 +91,16 @@ body.nogl #gl,body.nogl #labels{display:none}body.nogl{background:#4d5b48 url(ae
 .tall #hubb{left:50px;top:290px}
 /* technical */
 .star{position:absolute;left:70px;top:190px;width:450px;background:rgba(27,23,24,.94);color:#fff;border-radius:22px;padding:30px 36px}.star .fm{font:900 92px/1 Rokkitt,serif;color:var(--gold);margin-bottom:14px;white-space:nowrap}.star b{display:inline-block;width:1em;color:var(--gold)}.star hr{border:0;border-top:2px solid #4a4344;margin:22px 0}.star .big{font-size:70px;margin-bottom:12px;white-space:nowrap}#st{min-height:3.75em;font-size:30px}
-#trys{position:absolute;left:70px;top:200px;width:470px;display:grid;gap:14px}#trys button{text-align:left}
-#code{position:absolute;left:600px;right:70px;top:200px;background:#0b0d13;border:3px solid #3b4254;border-radius:16px;padding:22px 26px;font:600 27px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d9dee9;white-space:pre;overflow:hidden}
-#code div{padding:0 10px;border-radius:6px}#code .yes{background:#2d6a4f;color:#fff}#code .no{background:#b3261e;color:#fff}
-#verdict{position:absolute;left:70px;top:660px;font:900 96px/1 Rokkitt,serif}#verdict.yes{color:#7ee0ae}#verdict.no{color:#ff8a80}
-.tall .star{left:50px;top:290px}.tall #trys{left:50px;right:50px;width:auto;top:270px;gap:10px}.tall #trys button{font-size:26px;padding:9px 20px}.tall #code{left:50px;right:50px;top:640px;font-size:25px}.tall #verdict{left:50px;top:1180px}
+.tall .star{left:50px;top:290px}
+#system{background:#fbfaf6}#system h2{font-size:68px;top:38px}
+.pan{position:absolute;left:60px;right:60px;top:118px;bottom:100px}#sysv{width:100%;height:100%;display:block;font-family:Figtree,system-ui,sans-serif}
+.fr{fill:#fff;stroke:#231f20;stroke-width:3}.ft{font:900 28px Rokkitt,serif}
+.wr path{fill:none;stroke:#231f20;stroke-width:3.5}.wr text{font-size:20px;font-weight:700;paint-order:stroke;stroke:#fbfaf6;stroke-width:7px}
+.bx{cursor:pointer;pointer-events:auto;outline:none}.bx rect{stroke:#231f20;stroke-width:3;fill:#fff}.bx .t1{font-size:26px;font-weight:800}.bx .t2{font-size:20px;font-weight:600}
+.bx.ui rect{fill:#ffe9a6}.bx.db rect{fill:#cfe6d8}.bx.map rect{fill:#cfe0f7}.bx.ship rect{fill:#e6e3dc}.bx.next rect{stroke-dasharray:9 7}
+.bx,.wr{transition:opacity .25s}.dim .bx,.dim .wr{opacity:.22}.dim .hi{opacity:1}.bx:focus-visible rect{stroke:#1769ff;stroke-width:6}.wr.hi path{stroke:#b3261e;stroke-width:5}
+#sysc{position:absolute;left:70px;bottom:34px;right:470px;font-weight:700;color:var(--ink)}
+.tall .pan{overflow-x:auto;top:170px;bottom:330px;left:0;right:0;padding-left:50px;pointer-events:auto}.tall #sysv{width:auto;height:100%;aspect-ratio:1492/694}.tall #sysc{left:50px;right:50px;bottom:190px}
 /* stories */
 #stories .grid{position:absolute;left:70px;right:70px;top:250px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .tk{height:185px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;border-radius:0;font:900 46px/.92 Rokkitt,serif;padding:18px 22px;border-left:16px dotted var(--ink)}
@@ -153,8 +158,8 @@ body.nogl #gl,body.nogl #labels{display:none}body.nogl{background:#4d5b48 url(ae
 <section class="sl" id="game"><h2>One story, live</h2><ul class="chk"><li id="c0">One RSVP each</li><li id="c1">Count updates live</li><li id="c2">Expires by itself</li></ul><div class="card"><div class="big" id="gt">Pickup basketball</div><p>Olson, today at 6:00</p><div class="spots" id="spots"></div><button id="rsvp">I’m in</button><button class="sub" id="expire">Skip to 8:00</button></div></section>
 <section class="sl" id="sketch"><h2 style="max-width:none">What we’re adding</h2><div class="sk"><button data-z="study.jpg"><img src="study.jpg" alt="Wireframe of the study partners page"><span>Study partners</span></button><button data-z="games.jpg"><img src="games.jpg" alt="Wireframe of the pickup games screens"><span>Pickup games</span></button><button data-z="hub.jpg"><img src="hub.jpg" alt="Wireframe of the resource hub"><span>Resource hub</span></button></div></section>
 <section class="sl" id="arch"><h2 style="max-width:none;color:var(--gold)">How it’s connected</h2><svg id="wire"></svg><div class="cols" id="cols"></div><div id="say"></div><div class="row"><button id="fr">Find my way</button><button id="fg">Post a pin</button><button id="fa">Ask a question</button></div></section>
+<section class="sl" id="system"><h2>The whole system</h2><div class="pan"><svg id="sysv" viewBox="-6 -6 1492 694" role="group" aria-label="Diagram of how the app, Firebase, map services and build tools connect"></svg></div><p id="sysc" aria-live="polite"></p></section>
 <section class="sl" id="astar"><h2>How A* finds the way</h2><div class="star"><div class="fm">f = g + h</div><p><b>g</b> walked so far</p><p><b>h</b> straight line left</p><hr><div class="big" id="sb"></div><p id="st"></p></div></section>
-<section class="sl" id="rules"><h2 style="color:var(--gold)">Every write gets checked</h2><div id="trys"></div><div id="code"></div><div id="verdict"></div></section>
 <section class="sl" id="ask"><h2>Questions?</h2><p class="by">Job Menjigso &amp; Eldar Uulu Erik<br><small style="font-size:24px;font-weight:400">Map data © OpenStreetMap contributors. Aerial photo: USGS</small></p></section>
 </main>
 <button id="zoom" hidden aria-label="Close sketch"><img alt=""></button>
