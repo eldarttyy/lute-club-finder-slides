@@ -65,7 +65,7 @@ const cur={x:0,z:0,r:1500,az:.3,el:.9,sx:0,sy:0},drag={az:0,el:0,zm:1};let go=nu
 function fly(v,ms=1500){const a={...cur};a.az+=drag.az;a.el+=drag.el;a.r*=drag.zm;drag.az=drag.el=0;drag.zm=1;const b={sx:0,sy:0,...v};if(tall){b.sx=0;b.r*=1.5}if(go)anims.delete(go);go=tween(ms,t=>{const e=ease(t);for(const k in cur)cur[k]=a[k]+(b[k]-a[k])*e;})}
 function paint(to){const T=TH[to],A={g:scene.fog.color.clone(),s:sun.color.clone(),i:sun.intensity,h:hemi.intensity,t:PH.color.clone()};theme=to;document.body.className=to+(ok?'':' nogl');tween(800,t=>{scene.fog.color.copy(A.g).lerp(C(T.g),t);sun.color.copy(A.s).lerp(C(T.s),t);sun.intensity=A.i+(T.si-A.i)*t;hemi.intensity=A.h+(T.h-A.h)*t;PH.color.copy(A.t).lerp(L(T.t),t);for(const m of big)if(!m.userData.tint)m.material[0].color.copy(PH.color)})}
 const tint=(m,c)=>{m.userData.tint=c;m.material[0].map=c?null:PH.map;m.material[0].needsUpdate=true;m.material[0].color.copy(c?L(c):PH.color);m.material[1].color.copy(L(c||m.material[1].userData.c));wake(200)};
-let W,H,S,tall=false;
+let W,H,S,tall=false,shown3d=false;
 function size(){W=innerWidth;H=innerHeight;tall=W/H<1.15;S=tall?W/900:Math.min(H/900,W/1400);const st=$('stage').style;st.width=W/S+'px';st.height=H/S+'px';st.transform=`scale(${S})`;$('stage').classList.toggle('tall',tall);document.documentElement.style.setProperty('--s',Math.max(S,.5));if(ok)R.setSize(W,H,false);cam.aspect=W/H;wake()}
 const v3=new THREE.Vector3();
 function frame(now){requestAnimationFrame(frame);if(!ok)return;if(now>busy)return;
@@ -74,6 +74,7 @@ function frame(now){requestAnimationFrame(frame);if(!ok)return;if(now>busy)retur
  cam.position.set(cur.x+r*Math.cos(el)*Math.sin(az),r*Math.sin(el),cur.z+r*Math.cos(el)*Math.cos(az));cam.lookAt(cur.x,0,cur.z);
  scene.fog.near=Math.max(260,r*1.2);scene.fog.far=Math.max(1000,r*2.3);const q=Math.max(80,Math.min(720,r*.95)),sc=sun.shadow.camera;sun.target.position.set(cur.x,0,cur.z);sun.position.copy(sunD).normalize().multiplyScalar(900).add(sun.target.position);if(Math.abs(sc.right-q)>.5){Object.assign(sc,{left:-q,right:q,top:q,bottom:-q,near:10,far:2200});sc.updateProjectionMatrix()}
  cam.setViewOffset(W,H,-cur.sx*W,-cur.sy*H,W,H);cam.updateMatrixWorld();
+ if(SL[idx]&&SL[idx].id==='logo'&&shown3d)return;shown3d=true;
  R.render(scene,cam);
  for(const l of labs){v3.copy(l.o.position);v3.y+=l.y;v3.project(cam);l.el.style.transform=`translate(${(v3.x+1)/2*W}px,${(1-v3.y)/2*H}px) translate(-50%,-100%)`;l.el.style.visibility=v3.z<1&&l.o.visible?'':'hidden'}}
 /* ---------- slides ---------- */
@@ -196,6 +197,7 @@ const SL=[
 {id:'system',th:'paper',v:{x:0,z:0,r:1500,az:-.4,el:.95},steps:4,in(){layer(0)},step:layer,n:'Press next to light up one layer at a time, or click any box to see what it connects to. What people see: React 19 in TypeScript, with React Router and Tailwind. Data: TanStack Query asks Firebase and keeps a copy. Firebase Auth proves who you are; the security rules check every request; Firestore stores it. There is no server of our own. Map: MapLibre draws, A* routes on campus, OSRM covers street routes when you start off campus. Online: TypeScript is built by Vite into static files plus a service worker, and Netlify hosts them. Coming next is planned work, not built.'},
 {id:'astar',th:'gold',v:{x:MID[0]+55,z:MID[1],r:540,az:.2,el:1.05,sx:.14,sy:.06},steps:3,in(){star(0)},out(){starRun++},step:star,n:'From pluCampusGraph.ts. 1: lines in a GeoJSON file become a graph; points closer than 1.5 m merge, and each door joins its nearest path. 2: A* always expands the point with the smallest f = g + h. g is metres walked so far; h is the straight-line distance left. A straight line is never longer than the real walk, so h never overestimates and the route is the shortest. Blue is every point this search really checked. With h = 0 this is Dijkstra, which checks more. 3: the route, at 1.4 m/s. For a building with several doors, the app runs A* to each door and keeps the best. 4: avoiding stairs multiplies the cost of stair edges by 50, so they are used only if there is no other way. The open set is a linear scan; a heap would be the next upgrade, but the graph is small.'},
 {id:'ask',th:'night',v:{x:-90,z:-10,r:900,az:.2,el:.8,sy:.1},in(){},pick(m,p){if(p&&inside(p.x,p.z))pin(p.x,p.z,['#ffcc33','#fff8e4','#d7332a'][props.length%3])},hov:()=>true,n:'Click anywhere on campus to drop pins while people think of questions.'}];
+if(window.LOGO)SL.unshift(window.LOGO);
 let idx=-1,step=0;
 function show(i,end){if(i<0||i>=SL.length)return;const old=SL[idx];if(old&&old.out)old.out();walkRun++;clear();go=null;idx=i;step=0;const s=SL[i];
  document.querySelectorAll('.sl').forEach(e=>e.classList.toggle('on',e.id===s.id));paint(s.th);fly(s.v);if(s.in)s.in();
