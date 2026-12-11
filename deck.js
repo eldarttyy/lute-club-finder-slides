@@ -7,7 +7,7 @@ const DAY={g:'#efeae0',s:'#fff3e0',si:.75,h:.5,t:'#ffffff'},TH={gold:DAY,paper:D
 const cv=$('gl');let R,ok=true;const small=Math.min(screen.width,screen.height)<700;
 try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,alpha:true})}catch(e){ok=false}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false;document.body.classList.add('nogl')});cv.addEventListener('webglcontextrestored',()=>location.reload());
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,2,6000);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,12,6000);
 scene.fog=new THREE.Fog(TH.gold.g,900,2200);
 const hemi=new THREE.HemisphereLight(0xdfeaff,0x8d8a6a,.36);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,1);sun.castShadow=true;sun.shadow.mapSize.set(small?1024:4096,small?1024:4096);sun.shadow.bias=-.0006;sun.shadow.normalBias=.5;const sunD=new THREE.Vector3(420,700,420);scene.add(sun,sun.target);
@@ -34,7 +34,13 @@ skin=g=>{const P=g.attributes.position,U=g.attributes.uv;for(let i=0;i<P.count;i
 const WALL=['#b98f7a','#c4a78f','#cfc3b2'];
 const big=[],hits=[],loose=[],roofs=[],HW=lam({color:L('#c4beb2')}),WC=['#d8d2c4','#bfc4c4','#c9b79c','#aeb9bd','#cfc9bd','#b7a58d'];
 const paintG=(g,c)=>{g=g.index?g.toNonIndexed():g;const k=L(c),n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([k.r,k.g,k.b],i*3);g.setAttribute('color',new THREE.BufferAttribute(a,3));return g};
-MAP.b.forEach(([nm,h,c,fl],id)=>{const a=pairs(fl);if(a.length<3||!inside(...mid(a)))return;const hh=c?h*1.2:h*.9,g=new THREE.ExtrudeGeometry(shape(a),{depth:hh,bevelEnabled:false});g.rotateX(-Math.PI/2);
+/* detailed buildings from the Blender campus model (campus3d.js): one mesh per building */
+const M3=window.CAMPUS3D,SKIP=new Set(M3?M3.skip:[]);
+if(M3){const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,pos=new Int16Array(raw(M3.pos)),mt=new Uint8Array(raw(M3.mat));let o=0;
+ for(const[n,c]of M3.b){const P=new Float32Array(c*9),K=new Float32Array(c*9);for(let i=0;i<c;i++){const k=M3.col[mt[o+i]];for(let j=0;j<9;j++){P[i*9+j]=pos[(o+i)*9+j]/50;K[i*9+j]=k[j%3]}}o+=c;
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('color',new THREE.BufferAttribute(K,3));g.computeVertexNormals();g.computeBoundingBox();
+  const B=g.boundingBox,m=new THREE.Mesh(g,lam({vertexColors:true,side:THREE.DoubleSide}));m.material.color.setScalar(1.2);m.castShadow=m.receiveShadow=true;m.userData={c:[(B.min.x+B.max.x)/2,(B.min.z+B.max.z)/2],h:B.max.y,n,m3:1};scene.add(m);if(n){big.push(m);hits.push(m)}}}
+MAP.b.forEach(([nm,h,c,fl],id)=>{const a=pairs(fl);if(a.length<3||SKIP.has(id)||!inside(...mid(a)))return;const hh=c?h*1.2:h*.9,g=new THREE.ExtrudeGeometry(shape(a),{depth:hh,bevelEnabled:false});g.rotateX(-Math.PI/2);
  const P=g.attributes.position,Q=g.attributes.normal,U=g.attributes.uv;for(let i=0;i<P.count;i++)if(Math.abs(Q.getY(i))>.5) U.setXY(i,(P.getX(i)+640)/1280,1-(P.getZ(i)+448)/896);
  if(nm){const mat=[new THREE.MeshBasicMaterial({map:PH.map,color:PH.color}),lam({color:L(WALL[id%3])})];mat[1].userData.c=WALL[id%3];const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;m.userData={c:mid(a),h:hh,n:nm};big.push(m);hits.push(m);scene.add(m);
   return}
@@ -63,8 +69,8 @@ function trail(p,c,w=6){const m=ribbon(chain(p),w,1.6,new THREE.MeshBasicMateria
 /* ---------- camera ---------- */
 const cur={x:0,z:0,r:1500,az:.3,el:.9,sx:0,sy:0},drag={az:0,el:0,zm:1};let go=null,theme='gold',spin=0,nightK=0;
 function fly(v,ms=1500){const a={...cur};a.az+=drag.az;a.el+=drag.el;a.r*=drag.zm;drag.az=drag.el=0;drag.zm=1;const b={sx:0,sy:0,...v};if(tall){b.sx=0;b.r*=1.5}if(go)anims.delete(go);go=tween(ms,t=>{const e=ease(t);for(const k in cur)cur[k]=a[k]+(b[k]-a[k])*e;})}
-function paint(to){const T=TH[to],A={g:scene.fog.color.clone(),s:sun.color.clone(),i:sun.intensity,h:hemi.intensity,t:PH.color.clone()};theme=to;document.body.className=to+(ok?'':' nogl');tween(800,t=>{scene.fog.color.copy(A.g).lerp(C(T.g),t);sun.color.copy(A.s).lerp(C(T.s),t);sun.intensity=A.i+(T.si-A.i)*t;hemi.intensity=A.h+(T.h-A.h)*t;PH.color.copy(A.t).lerp(L(T.t),t);for(const m of big)if(!m.userData.tint)m.material[0].color.copy(PH.color)})}
-const tint=(m,c)=>{m.userData.tint=c;m.material[0].map=c?null:PH.map;m.material[0].needsUpdate=true;m.material[0].color.copy(c?L(c):PH.color);m.material[1].color.copy(L(c||m.material[1].userData.c));wake(200)};
+function paint(to){const T=TH[to],A={g:scene.fog.color.clone(),s:sun.color.clone(),i:sun.intensity,h:hemi.intensity,t:PH.color.clone()};theme=to;document.body.className=to+(ok?'':' nogl');tween(800,t=>{scene.fog.color.copy(A.g).lerp(C(T.g),t);sun.color.copy(A.s).lerp(C(T.s),t);sun.intensity=A.i+(T.si-A.i)*t;hemi.intensity=A.h+(T.h-A.h)*t;PH.color.copy(A.t).lerp(L(T.t),t);for(const m of big)if(!m.userData.m3&&!m.userData.tint)m.material[0].color.copy(PH.color)})}
+const tint=(m,c)=>{m.userData.tint=c;if(m.userData.m3){m.material.vertexColors=!c;m.material.needsUpdate=true;c?m.material.color.copy(L(c)):m.material.color.setScalar(1.2);wake(200);return}m.material[0].map=c?null:PH.map;m.material[0].needsUpdate=true;m.material[0].color.copy(c?L(c):PH.color);m.material[1].color.copy(L(c||m.material[1].userData.c));wake(200)};
 let W,H,S,tall=false,shown3d=false;
 function size(){W=innerWidth;H=innerHeight;tall=W/H<1.15;S=tall?W/900:Math.min(H/900,W/1400);const st=$('stage').style;st.width=W/S+'px';st.height=H/S+'px';st.transform=`scale(${S})`;$('stage').classList.toggle('tall',tall);document.documentElement.style.setProperty('--s',Math.max(S,.5));if(ok)R.setSize(W,H,false);cam.aspect=W/H;wake()}
 const v3=new THREE.Vector3();
@@ -185,7 +191,7 @@ paps.forEach((el,i)=>{let s;el.onpointerdown=e=>{s=[e.clientX,e.clientY,...el.da
 const V={x:-20,z:-10,r:960,az:.2,el:.9};
 const MID=mix(door('rieke_science_center'),door('wang_center'),.5);
 const SL=[
-{id:'cover',th:'gold',v:{x:20,z:-20,r:900,az:.3,el:.8,sx:.2},in(){['anderson_university_center','rieke_science_center','olson_auditorium','mortvedt_library','tinglestad_hall'].forEach((k,i)=>pin(...door(k),['#d7332a','#231f20'][i%2],900+i*160))},n:'Lute Club Finder is a campus engagement and resource hub for PLU. This is an aerial photo of our campus with real building footprints and our app’s own walking paths. Drag to look around.'},
+{id:'cover',th:'gold',v:{x:20,z:-20,r:900,az:.3,el:.8,sx:.2},in(){['anderson_university_center','rieke_science_center','olson_auditorium','mortvedt_library','tinglestad_hall'].forEach((k,i)=>pin(...door(k),['#d7332a','#231f20'][i%2],900+i*160))},n:'Lute Club Finder is a campus engagement and resource hub for PLU. This is an aerial photo of our campus with 3D models of the real buildings, made in Blender, and our app’s own walking paths. Drag to look around.'},
 {id:'problem',th:'night',v:{...V,el:.9},steps:1,in(){lay(false)},step(i){lay(i>0)},n:'You can drag the papers. Press next to sort them. Clubs and events live in emails, flyers, Instagram and an outdated web page. The campus map is paper only, and Google Maps misses campus paths and entrances. Help articles are hard to search and people don’t know which office to contact. New and transfer students feel this most, and engagement is tied to retention.'},
 {id:'built',th:'gold',v:{x:60,z:-20,r:1000,az:-.2,el:1},steps:1,in(){$('lapi').src='map-desktop.jpg'},step(i){$('lapi').src=i?'home.jpg':'map-desktop.jpg'},n:'Press next to switch the laptop to the home page. 55+ clubs with search, filters and pages. Five-question matching quiz with ranked results. 3D campus map with walking directions and event pins. Also built: events and news, leader portal, admin dashboard.'},
 {id:'hub',th:'gold',v:{...V,r:1000,sx:.14,sy:.04},steps:3,in(){hub(0)},step:hub,n:'Built: club discovery and quiz, events and announcements, leader portal, admin dashboard, 3D map and directions, events map pins. Improving: Campus Life admin access, club data verified with Campus Life, routing accuracy and avoiding stairs, moderation and pin expiry, the mobile PWA. New: study partner finder, pickup games, resource hub (knowledge base), department editor role. Stretch: AI chat assistant (RAG), push notifications, GIS layer for Facilities and I&TS.'},
