@@ -14,7 +14,7 @@ const sun=new THREE.DirectionalLight(0xffffff,1);sun.castShadow=true;sun.shadow.
 if(ok){R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));R.outputEncoding=THREE.sRGBEncoding}
 const lam=o=>new THREE.MeshLambertMaterial(o);
 const photo=src=>{const i=new Image(),t=new THREE.Texture(i);i.onload=()=>{t.needsUpdate=true;wake(400)};t.encoding=THREE.sRGBEncoding;t.anisotropy=ok?R.capabilities.getMaxAnisotropy():1;i.src=src;return t};
-const PH=new THREE.MeshBasicMaterial({map:photo(window.AERIAL_SRC||'aerial.jpg')});
+const PH=new THREE.MeshBasicMaterial({map:photo(window.AERIAL_SRC||'aerial.jpg?v=4')});
 const pairs=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
 function ribbon(segs,w,y,mat){const v=[];for(const[a,b]of segs){let dx=b[0]-a[0],dz=b[1]-a[1];const L=Math.hypot(dx,dz)||1;dx*=w/2/L;dz*=w/2/L;
  const q=[[a[0]-dz-dx,a[1]+dx-dz],[a[0]+dz-dx,a[1]-dx-dz],[b[0]+dz+dx,b[1]-dx+dz],[b[0]-dz+dx,b[1]+dx+dz]];
