@@ -47,7 +47,7 @@ body.lawn{--fg:var(--ink)}
 #cover{--p:500px}#cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:min(760px,58%);background:var(--gold)}
 .out,.bub,.chk,.stats{background:rgba(27,23,24,.92);color:#fff;border-radius:22px;padding:30px 38px}.out .big,.stats .big,.bub .big{color:var(--gold)}
 .bub #pn{color:#fff}
-#arch{background:rgba(15,18,28,.9)}#stories,#sketch,#system{background:rgba(255,255,255,.9)}
+#arch{background:rgba(15,18,28,.9)}#sketch,#system{background:rgba(255,255,255,.9)}
 #labels .mk{width:.85em;height:.85em;border-radius:50%;border:.15em solid #fff;box-shadow:0 0 0 .07em #231f20;margin-top:.45em}
 #labels .me{width:1.15em;height:1.15em;border-radius:50%;background:#1769ff;border:.18em solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6);margin-top:.6em}
 #labels .up{margin-top:-.75em}
@@ -114,7 +114,7 @@ body.nogl #gl,body.nogl #labels{display:none}body.nogl{background:#efeae0 url(ae
 #stories .grid{position:absolute;left:70px;right:70px;top:250px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .tk{height:185px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;border-radius:0;font:900 46px/.92 Rokkitt,serif;padding:18px 22px;border-left:16px dotted var(--ink)}
 .tk i{font:800 24px Figtree,sans-serif}.tk.o{background:var(--green);color:#fff}.tk.o:hover{background:#235640}.tk.n{background:var(--gold)}.tk.on{background:var(--ink);color:var(--gold)}
-#stories .full{position:absolute;left:70px;right:360px;top:690px;font-size:42px;min-height:110px}
+#stories .full{position:absolute;left:70px;right:360px;top:690px;font-size:38px;background:rgba(27,23,24,.92);color:#fff;border-radius:22px;padding:22px 34px}
 /* game */
 .card{position:absolute;right:70px;top:70px;width:500px;background:var(--ink);color:#fff;border-radius:24px;padding:36px}
 .card .big{font-size:78px;color:var(--gold)}
@@ -160,7 +160,7 @@ body.nogl #gl,body.nogl #labels{display:none}body.nogl{background:#efeae0 url(ae
 <section class="sl" id="logo"><div class="lg-gold"></div><div class="lg-cut"></div><div class="lg-ink"></div><div class="lock"><div class="slide"><div class="shake"><svg id="kn" viewBox="40 52 362 332" role="img" aria-label="PLU knight"><defs><clipPath id="blade"><path d="M396 86L339 99 174 250 188 265 372 133Z"/></clipPath></defs></svg></div></div><div id="wm"></div></div></section>
 <section class="sl" id="cover"><h1>Lute<br>Club<br>Finder</h1><p class="by"><b>Job Menjigso &amp; Eldar Uulu Erik</b>CSCI 499 with Prof. Murphy<br>Requirements and initial design</p></section>
 <section class="sl" id="problem"><div id="paps"></div><h2>Where do I even look?</h2><p class="cap" style="left:0">Info is scattered</p><p class="cap" style="left:33.3%">No real map</p><p class="cap" style="left:66.6%">Who do I ask?</p></section>
-<section class="sl" id="built"><h2 style="max-width:none">v1 is already built</h2><div class="lap"><img id="lapi" src="map-desktop.jpg" alt="Lute Club Finder events map on a laptop"></div><div class="ph"><img src="phone.jpg" alt="The campus map on a phone"></div>
+<section class="sl" id="built"><h2 style="max-width:none">v1 is already built</h2><div class="lap"><img id="lapi" src="map-desktop.jpg?v=3" alt="Lute Club Finder events map on a laptop"></div><div class="ph"><img src="phone.jpg?v=3" alt="The campus map on a phone"></div>
 <div class="stats"><div><div class="big">55+</div><p>clubs</p></div><div><div class="big">5</div><p>question quiz</p></div><div><div class="big">3D</div><p>campus map</p></div></div></section>
 <section class="sl" id="hub"><h2>From club finder to campus hub</h2><div id="hubb"></div></section>
 <section class="sl" id="people"><h2>Who it’s for</h2><div class="row" id="whos"></div><div class="bub"><div class="big" id="pw"></div><p id="pn"></p><p id="pq"></p></div><div id="pc"></div></section>
@@ -175,5 +175,5 @@ body.nogl #gl,body.nogl #labels{display:none}body.nogl{background:#efeae0 url(ae
 <button id="zoom" hidden aria-label="Close sketch"><img alt=""></button>
 <div id="notes" hidden></div>
 <nav id="nav"><button id="bn" title="Speaker notes (N)">Notes</button><button id="bp" aria-label="Back">&#8592;</button><span id="ct"></span><button id="bx" aria-label="Next">&#8594;</button><button id="bf" title="Full screen (F)">Full screen</button></nav>
-<script>if(location.protocol==="file:")document.write('<script src="aerial.js"><\/script>')</script><script src="campus.js"></script><script src="campus3d.js"></script><script src="knight.js"></script><script src="logo.js"></script><script src="three.min.js"></script><script src="deck.js"></script>
+<script>if(location.protocol==="file:")document.write('<script src="aerial.js"><\/script>')</script><script src="campus.js"></script><script src="campus3d.js?v=3"></script><script src="knight.js"></script><script src="logo.js"></script><script src="three.min.js"></script><script src="deck.js?v=3"></script>
 </body></html>
